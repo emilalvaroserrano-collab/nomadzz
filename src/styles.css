@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-paper: #f3f0ea;
+  --color-paper-deep: #e6e0d6;
+  --color-mist: #f7f6f3;
+  --color-ink: #12202c;
+  --color-navy: #0c2340;
+  --color-on-navy: #f4f1eb;
+  --color-emerald: #0f6e56;
+  --color-emerald-bright: #14956f;
+  --color-muted: #5c6b78;
+  --color-line: #ddd6ca;
+  --color-danger: #8e3b3b;
+  --color-warn: #8a5a12;
+  --font-sans: "Roboto", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Roboto", ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 1.25rem;
+}
+
+html.dark {
+  --color-paper: #0e141b;
+  --color-paper-deep: #090e14;
+  --color-mist: #17202b;
+  --color-ink: #f3f0ea;
+  --color-muted: #a7b3bf;
+  --color-line: #2c3a48;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: "Roboto", ui-sans-serif, system-ui, sans-serif;
+    overflow-x: clip;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: "Roboto", ui-sans-serif, system-ui, sans-serif;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+.reel-frame {
+  aspect-ratio: 9 / 16;
+  width: min(100%, 17rem);
+  max-height: 58dvh;
+  background: var(--color-navy);
+}
+
+@media (min-width: 768px) {
+  .reel-frame {
+    width: min(100%, 22rem);
+    max-height: 72vh;
+  }
+}
+
+.app-tabbar {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.gallery-still {
+  aspect-ratio: 9 / 16;
+  width: 100%;
+  max-height: 24rem;
+  object-fit: cover;
+  object-position: top;
+}
+
+.score-bar {
+  height: 0.35rem;
+  border-radius: 999px;
+  background: var(--color-paper-deep);
+  overflow: hidden;
+}
+
+.score-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--color-emerald);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
